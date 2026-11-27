@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Unit Rows</title>
+  <meta name="description" content="Installable converter: reorder the rows you use most.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#1f6f6b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Unit Rows</h1>
+    <p class="hint">Drag the handle to reorder. Tap ⇄ to swap the units.</p>
+  </header>
+
+  <main>
+    <ul id="rows" aria-label="Converters"></ul>
+  </main>
+
+  <section class="add">
+    <h2>Add a converter</h2>
+    <div id="addlist" class="addlist"></div>
+  </section>
+
+  <div id="install" class="install" hidden>
+    <button id="install-btn" type="button">Install app</button>
+  </div>
+
+  <footer class="foot">
+    <span id="offline" class="offline">Offline ready</span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

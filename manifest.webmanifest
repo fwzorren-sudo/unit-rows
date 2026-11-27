@@ -1,0 +1,15 @@
+{
+  "name": "Unit Rows",
+  "short_name": "Unit Rows",
+  "description": "Converter rows you can reorder — the pairs you use stay at the top.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#1f6f6b",
+  "background_color": "#f4f2ec",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
