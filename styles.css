@@ -138,6 +138,19 @@ ul#rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 
 .fields input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
+.row .copy {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .row .remove {
   flex: 0 0 auto;
   border: 0;

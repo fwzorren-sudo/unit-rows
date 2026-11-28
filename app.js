@@ -70,6 +70,12 @@ function render() {
     remove.textContent = '×';
     remove.setAttribute('aria-label', `Remove ${c.label}`);
 
+    const copy = document.createElement('button');
+    copy.className = 'copy';
+    copy.type = 'button';
+    copy.textContent = '⧉';
+    copy.setAttribute('aria-label', `Copy result for ${c.label}`);
+
     const left = field(a, 'left');
     const right = field(b, 'right');
 
@@ -88,8 +94,8 @@ function render() {
 
     grip.addEventListener('pointerdown', (e) => startDrag(e, li, grip));
 
-    li.append(grip, name, remove, left.el, right.el);
-    connectPair(li, left, right, id);
+    li.append(grip, name, left.el, right.el, copy, remove);
+    connectPair(li, left, right, id, copy);
     list.append(li);
   });
   renderAddList();
@@ -108,16 +114,52 @@ function field(unit, side) {
   return { el: wrap, input, unit };
 }
 
-function connectPair(li, left, right, id) {
+function connectPair(li, left, right, id, copy) {
   const c = byId(id);
+  let lastSide = null; // which box the user last typed into
+
   left.input.addEventListener('input', () => {
+    lastSide = 'left';
     const v = parseNum(left.input.value);
     right.input.value = v === null ? '' : formatNumber(toB(c, id, v));
   });
   right.input.addEventListener('input', () => {
+    lastSide = 'right';
     const v = parseNum(right.input.value);
     left.input.value = v === null ? '' : formatNumber(toA(c, id, v));
   });
+
+  copy.addEventListener('click', async () => {
+    const resultInput = lastSide === 'left' ? right.input : lastSide === 'right' ? left.input : null;
+    const text = resultInput ? resultInput.value : right.input.value || left.input.value;
+    if (!text) return;
+    flash(copy, await copyText(text));
+  });
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch { /* fall through to the legacy path */ }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.append(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { /* ignore */ }
+  ta.remove();
+  return ok;
+}
+
+function flash(btn, ok) {
+  btn.textContent = ok ? '✓' : '✕';
+  clearTimeout(btn._flashTimer);
+  btn._flashTimer = setTimeout(() => { btn.textContent = '⧉'; }, 1200);
 }
 
 function renderAddList() {
