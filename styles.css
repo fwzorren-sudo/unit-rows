@@ -161,6 +161,20 @@ ul#rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   cursor: pointer;
 }
 
+.calc {
+  margin-top: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.calc h2 { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+
+.calc-fields { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.calc-out { margin: 10px 0 0; font-size: 14px; line-height: 1.4; }
+
 .add { margin-top: 22px; }
 .add h2 { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
 .addlist { display: flex; flex-wrap: wrap; gap: 8px; }

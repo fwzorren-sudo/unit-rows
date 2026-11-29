@@ -1,4 +1,5 @@
 import { CONVERTERS, DEFAULT_ORDER, byId, formatNumber } from './converters.js';
+import { mgPerUnit } from './calc.js';
 
 const KEY = 'unitrows.v1';
 
@@ -277,5 +278,25 @@ if ('serviceWorker' in navigator) {
     document.getElementById('offline').textContent = 'Offline not available (needs https or localhost)';
   });
 }
+
+// ---- reconstitution calculator ----
+const calcMg = document.getElementById('calc-mg');
+const calcMl = document.getElementById('calc-ml');
+const calcOut = document.getElementById('calc-out');
+
+function calcRender() {
+  const mg = parseNum(calcMg.value);
+  const mL = parseNum(calcMl.value);
+  const per = mgPerUnit(mg, mL);
+  if (per === null) {
+    calcOut.textContent = 'Enter peptide mass and water volume.';
+    return;
+  }
+  const conc = mg / mL;
+  calcOut.textContent = `${formatNumber(conc)} mg/mL — one unit (tick) = ${formatNumber(per * 1000)} µg`;
+}
+
+calcMg.addEventListener('input', calcRender);
+calcMl.addEventListener('input', calcRender);
 
 render();

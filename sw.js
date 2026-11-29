@@ -1,10 +1,11 @@
-const CACHE = 'unitrows-v4';
+const CACHE = 'unitrows-v5';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './converters.js',
+  './calc.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
