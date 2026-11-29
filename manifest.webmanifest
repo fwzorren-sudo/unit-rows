@@ -1,6 +1,6 @@
 {
-  "name": "Unit Rows",
-  "short_name": "Unit Rows",
+  "name": "QuickConvert",
+  "short_name": "QuickConvert",
   "description": "Converter rows you can reorder — the pairs you use stay at the top.",
   "start_url": "./index.html",
   "scope": "./",

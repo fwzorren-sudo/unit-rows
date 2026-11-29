@@ -1,4 +1,4 @@
-# Unit Rows — installable converter app
+# QuickConvert — installable converter app
 
 A small PWA: each unit pair is a row, rows can be dragged into any order, and the order is saved
 on the device (localStorage). Two-way: type in either box and the other updates.
