@@ -15,6 +15,13 @@ export const CONVERTERS = [
   { id: 'm_yd',   label: 'm ↔ yd',    a: 'm',  b: 'yd', a2b: (x) => x / 0.9144,         b2a: (x) => x * 0.9144 },
   { id: 'c_k',    label: '°C ↔ K', a: '°C', b: 'K', a2b: (x) => x + 273.15,   b2a: (x) => x - 273.15 },
   { id: 'm2_ft2', label: 'm² ↔ ft²', a: 'm²', b: 'ft²', a2b: (x) => x * 10.7639104167, b2a: (x) => x / 10.7639104167 },
+  { id: 'mph_kmh', label: 'mph ↔ km/h', a: 'mph', b: 'km/h', a2b: (x) => x * 1.609344, b2a: (x) => x / 1.609344 },
+  { id: 'lb_oz',  label: 'lb ↔ oz',  a: 'lb', b: 'oz', a2b: (x) => x * 16,             b2a: (x) => x / 16 },
+  { id: 'l_qt',   label: 'L ↔ qt US', a: 'L', b: 'qt', a2b: (x) => x / 0.946352946,    b2a: (x) => x * 0.946352946 },
+  { id: 'f_k',    label: '°F ↔ K', a: '°F', b: 'K', a2b: (x) => (x - 32) * 5 / 9 + 273.15, b2a: (x) => (x - 273.15) * 9 / 5 + 32 },
+  { id: 'kg_st',  label: 'kg ↔ st',  a: 'kg', b: 'st', a2b: (x) => x / 6.35029318,     b2a: (x) => x * 6.35029318 },
+  { id: 'in_ft',  label: 'in ↔ ft',  a: 'in', b: 'ft', a2b: (x) => x / 12,              b2a: (x) => x * 12 },
+  { id: 'ml_tsp', label: 'mL ↔ tsp', a: 'mL', b: 'tsp', a2b: (x) => x / 4.92892159,    b2a: (x) => x * 4.92892159 },
 ];
 
 export const DEFAULT_ORDER = ['cm_in', 'kg_lb', 'm_ft', 'km_mi', 'c_f'];

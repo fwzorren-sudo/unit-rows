@@ -1,4 +1,4 @@
-const CACHE = 'unitrows-v3';
+const CACHE = 'unitrows-v4';
 const SHELL = [
   './',
   './index.html',
